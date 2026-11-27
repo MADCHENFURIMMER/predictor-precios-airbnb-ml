@@ -23,7 +23,7 @@ Construir y desplegar un modelo predictivo capaz de calcular el precio justo por
 | `dim_numbeo.csv` | Tabla de dimensión con índices macroeconómicos por ciudad (*Cost of Living Index*, *Rental Index*, *Local Purchasing Power*). |
 | `LICENSE` | Licencia MIT del proyecto. |
 
-> **Nota sobre el dataset principal (`dim_listing.csv`):** Debido al límite de tamaño de GitHub, el archivo completo de propiedades exportado desde el modelo estrella se encuentra alojado externamente: ****
+> **Nota sobre el dataset principal (`dim_listing.csv`):** Debido al límite de tamaño de GitHub, el archivo completo de propiedades exportado desde el modelo estrella se encuentra alojado externamente: **https://drive.google.com/file/d/1y0mOa4g9jsB9N6NUaK_Jm5I-3IscM0kI/view?usp=sharing**
 
 ---
 
