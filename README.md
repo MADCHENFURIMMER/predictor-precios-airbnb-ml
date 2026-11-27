@@ -9,7 +9,7 @@ Construir y desplegar un modelo predictivo capaz de calcular el precio justo por
 
 ## Enfoque de Machine Learning
 * **Paradigma:** Aprendizaje Supervisado (Regresión).
-* **Algoritmo:** `RandomForestRegressor` (Scikit-Learn) con preprocesamiento automatizado mediante `Pipeline` y `OneHotEncoder`.
+* **Algoritmo:** `HistGradientBoostingRegressor` + cruce jerárquico Numbeo (Ciudad/País) + variables de multipropietario | **146,955** | **`0.58`** |
 * **Normalización:** Estandarización de monedas locales (COP, CLP, ARS, BRL) a Dólares Estadounidenses (USD) y agrupación de alta cardinalidad en los 150 barrios principales.
 * **Despliegue:** Interfaz web interactiva generada con **Gradio**.
 
@@ -42,3 +42,18 @@ Construir y desplegar un modelo predictivo capaz de calcular el precio justo por
 * **Scikit-Learn** (Preprocesamiento y modelo Random Forest)
 * **Gradio** (Interfaz web interactiva)
 * **Power BI / DAX Studio** (Extracción desde el modelo de datos)
+
+---
+
+## Resultados y Evolución Experimental
+
+El modelo fue entrenado con **146,955 registros limpios** distribuidos en **Bogotá, Buenos Aires, Río de Janeiro, Santiago y São Paulo**, logrando elevar la capacidad explicativa ($R^2$) mediante iteraciones de ingeniería de características:
+
+| Iteración | Algoritmo y Mejoras Aplicadas | Registros | $R^2$ Score |
+| :--- | :--- | :---: | :---: |
+| **1. Línea Base** | `RandomForestRegressor` con variables categóricas básicas | 84,913 | `0.24` |
+| **2. Geolocalización** | Inclusión de coordenadas (`latitude`, `longitude`) + transformación `log1p` | 83,292 | `0.51` |
+| **3. Modelo Final** | `HistGradientBoostingRegressor` + cruce jerárquico Numbeo (Ciudad/País) + variables de multipropietario | **146,955** | **`0.58`** |
+
+
+
